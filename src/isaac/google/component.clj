@@ -33,15 +33,13 @@
   (or (loader/snapshot "google component") {}))
 
 (defn register-door!
-  "Open this module's doors: one push-door trust rule per configured
-   organization, and the OAuth callback the consent redirect lands on.
-   `config` and `register!` default to live config and isaac-http's identity
-   seam."
+  "Register one push-door trust rule per configured organization.
+   The operator opens the public OAuth callback through http.public.
+   `config` and `register!` default to live config and isaac-http's identity seam."
   [config register!]
   (let [cfg       (or config (live-config))
         register! (or register! (door/registrar))]
-    (door/register-trust-rules! cfg register!)
-    (door/register-callback! cfg register!)))
+    (door/register-trust-rules! cfg register!)))
 
 (defn start!
   [{:keys [tick-ms inbox-ms config register-identity!]

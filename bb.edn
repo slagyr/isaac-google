@@ -34,12 +34,12 @@
                                            :git/sha "c81bf0920b65e1558ab2f06d7af055713632bef0"
                                            :deps/root "spec"}
         io.github.slagyr/isaac-http {:git/url "https://github.com/slagyr/isaac-http.git"
-                                       :git/sha "4fdd535bb7231fa18d7812c6f0d5b2d35fab740c"}
+                                       :git/sha "e4b652a0df2d6e7c6bbc810fc22f29f8c651cf38"}
         io.github.slagyr/isaac-http-spec {:git/url "https://github.com/slagyr/isaac-http.git"
-                                            :git/sha "4fdd535bb7231fa18d7812c6f0d5b2d35fab740c"
+                                            :git/sha "e4b652a0df2d6e7c6bbc810fc22f29f8c651cf38"
                                             :deps/root "spec"}
         io.github.slagyr/isaac-http-test-support {:git/url "https://github.com/slagyr/isaac-http.git"
-                                                    :git/sha "4fdd535bb7231fa18d7812c6f0d5b2d35fab740c"
+                                                    :git/sha "e4b652a0df2d6e7c6bbc810fc22f29f8c651cf38"
                                                     :deps/root "spec-support"}}
 
  :tasks

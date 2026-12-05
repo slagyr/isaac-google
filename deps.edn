@@ -33,7 +33,7 @@
                                                                        :git/sha "c81bf0920b65e1558ab2f06d7af055713632bef0"
                                                                        :deps/root "spec"}
                        io.github.slagyr/isaac-http                  {:git/url "https://github.com/slagyr/isaac-http.git"
-                                                                       :git/sha "4fdd535bb7231fa18d7812c6f0d5b2d35fab740c"}
+                                                                       :git/sha "e4b652a0df2d6e7c6bbc810fc22f29f8c651cf38"}
                        speclj/speclj                                  {:mvn/version "3.13.0"}
                        babashka/process                               {:mvn/version "0.5.22"}}
          :main-opts   ["-m" "speclj.main" "-c" "-D" "spec"]}
@@ -41,12 +41,12 @@
   :features {:extra-paths ["feature-steps"]
              :extra-deps  {
                            io.github.slagyr/isaac-http                {:git/url "https://github.com/slagyr/isaac-http.git"
-                                                                        :git/sha "4fdd535bb7231fa18d7812c6f0d5b2d35fab740c"}
+                                                                        :git/sha "e4b652a0df2d6e7c6bbc810fc22f29f8c651cf38"}
                            io.github.slagyr/isaac-http-spec           {:git/url "https://github.com/slagyr/isaac-http.git"
-                                                                         :git/sha "4fdd535bb7231fa18d7812c6f0d5b2d35fab740c"
+                                                                         :git/sha "e4b652a0df2d6e7c6bbc810fc22f29f8c651cf38"
                                                                          :deps/root "spec"}
                            io.github.slagyr/isaac-http-test-support   {:git/url "https://github.com/slagyr/isaac-http.git"
-                                                                         :git/sha "4fdd535bb7231fa18d7812c6f0d5b2d35fab740c"
+                                                                         :git/sha "e4b652a0df2d6e7c6bbc810fc22f29f8c651cf38"
                                                                          :deps/root "spec-support"}
                            io.github.slagyr/isaac-foundation-spec       {:git/url "https://github.com/slagyr/isaac-foundation.git"
                                                                         :git/sha "98de59aa49f3950b5f6d5189e383249c2a1861c0"

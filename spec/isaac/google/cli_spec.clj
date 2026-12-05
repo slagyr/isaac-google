@@ -24,4 +24,11 @@
   (it "carries the configured port when the host sets one"
     (should= "http://127.0.0.1:9999/google/pubsub"
              (#'sut/default-door-url {:http {:port 9999}})))
+
+  (it "warns when the callback is not in the operator's public set"
+    (should-contain "/google/oauth/callback is not open on this host; add it to http.public"
+                    (with-out-str (#'sut/warn-closed-callback! {:http {:public #{}}}))))
+
+  (it "does not warn when the operator opened the callback"
+    (should= "" (with-out-str (#'sut/warn-closed-callback! {:http {:public #{"/google/oauth/callback"}}}))))
   )

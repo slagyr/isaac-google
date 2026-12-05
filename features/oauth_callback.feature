@@ -30,7 +30,6 @@ Feature: The login finishes at the Isaac host
     And the Isaac server is started
     And the Google runtime component is started
 
-  @wip
   Scenario: the operator approves at Google and this host does the rest
     Given the Google token endpoint returns access token "at-1" and refresh token "rt-1" expiring in 3600
     When the operator starts "google login --tenant marigold" and leaves it waiting
@@ -53,7 +52,6 @@ Feature: The login finishes at the Isaac host
     And the stdout eventually contains "Signed in for organization marigold"
     And the exit code is 0
 
-  @wip
   Scenario: a state this host is not holding a login under opens nothing
     Given a login for organization "marigold" under state "st-coldconsent" started 11 minutes ago
     When Google redirects to the callback with state "st-nosuchstateatall" and code "4/0AbCd"
@@ -64,7 +62,6 @@ Feature: The login finishes at the Isaac host
     And the response body contains "expired"
     And no outbound HTTP request to "https://oauth2.googleapis.com/token" was made
 
-  @wip
   Scenario: a host that has not opened the callback refuses the consent redirect
     Given a login for organization "marigold" under state "st-closedgate" started 2 minutes ago
     When config changes to:
@@ -73,7 +70,6 @@ Feature: The login finishes at the Isaac host
     And Google redirects to the callback with state "st-closedgate" and code "4/0AbCd"
     Then the response status is 401
 
-  @wip
   Scenario: the login says so when this host has not opened its callback
     When config changes to:
       | http.public | #{} |

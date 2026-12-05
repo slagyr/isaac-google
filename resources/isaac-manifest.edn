@@ -56,10 +56,9 @@
  ;; instead. There is no unnamed rule, because there is no unnamed
  ;; organization (isaac-okfj).
 
- ;; The consent redirect arrives from the operator's own browser with no
- ;; credentials, so the callback route's scope is one isaac.google.door's code
- ;; verifier grants on that path alone — the handshake is proved by the state
- ;; nonce and the PKCE verifier the pending login holds (isaac-2abl).
+ ;; The consent redirect carries no credentials. isaac-http treats this as a
+ ;; public route only when the operator opens its path in http.public; the
+ ;; pending login's state nonce and PKCE verifier prove the exchange.
 
  :isaac.http/route
  [{:method  :post
@@ -69,7 +68,8 @@
   {:method  :get
    :path    "/google/oauth/callback"
    :handler isaac.google.http/oauth-callback
-   :scope   :google/oauth-callback}]
+   :scope   :google/oauth-callback
+   :public  true}]
 
  :isaac/component
  {:google-registration {:namespace isaac.google.component}}

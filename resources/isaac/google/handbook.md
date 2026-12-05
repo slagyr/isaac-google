@@ -158,13 +158,11 @@ any handler runs**; see Durable inbox and the worker, below. This route and
 its path are fixed — there's no config key that moves it.
 
 `GET /google/oauth/callback` is the other door: where the consent screen
-sends the operator's browser back, when `oauth.redirect-base` is set (see
-OAuth login and scopes). It carries no credentials of its own — the request
-proves itself with the pending login's state nonce and PKCE verifier, good
-for ten minutes — so it opens only for that one exchange and nothing else,
-and a host with no organization configured registers no callback at all.
-Without `redirect-base` set, the login falls back to a pasted `--code`
-instead — the only path that works for a host the internet cannot reach.
+sends the operator's browser back when `oauth.redirect-base` is set. It is a
+public route declared by this module, opened only when the operator lists its
+path under `http.public`. The request carries no credentials; the pending
+login's state nonce and PKCE verifier prove the exchange, good for ten minutes.
+Without `redirect-base`, the login falls back to a pasted `--code` instead.
 
 **How to change it.** The door's *existence* isn't configured directly — it
 opens automatically for every organization that has `push.endpoint` and
@@ -174,6 +172,7 @@ opens automatically for every organization that has `push.endpoint` and
 config set google.acme.push.endpoint https://isaac.acme.example/google/pubsub
 config set google.acme.push.service-account pubsub-push@acme-prod.iam.gserviceaccount.com
 config set google.acme.oauth.redirect-base https://isaac.acme.example
+config set http.public '#{"/google/oauth/callback"}'
 ```
 
 The GCP-side provisioning this pairs with (topic, subscription, IAM,
@@ -198,6 +197,10 @@ feeding it is well-formed.
   subscription pointed at the wrong topic during GCP setup.
 - **Every push gets 401, `:google/no-organization`.** Nothing is configured
   under `:google` at all — see Google organizations, above.
+- **The consent redirect answers 401.** The callback path is not in
+  `http.public`. Open it with `config set http.public '#{"/google/oauth/callback"}'`
+  and retry the browser step. A host using `oauth.redirect-base` must add this
+  path when upgrading to the operator-opened callback.
 - **The callback answers `"unknown to this Isaac"` or `"expired"`.** The
   state the browser came back with doesn't match a pending login this host
   is holding, or it's more than ten minutes old. Run `isaac google login`

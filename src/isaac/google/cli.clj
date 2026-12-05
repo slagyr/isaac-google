@@ -140,6 +140,10 @@
         :else
         (do (Thread/sleep *poll-interval-ms*) (recur))))))
 
+(defn- warn-closed-callback! [config]
+  (when-not (contains? (get-in config [:http :public] #{}) door/CALLBACK-PATH)
+    (println (str door/CALLBACK-PATH " is not open on this host; add it to http.public"))))
+
 (defn- start-host-login!
   "Send the operator to Google with a redirect back to this host, and keep
    the state nonce and PKCE verifier that will let the callback finish."
@@ -162,6 +166,7 @@
                                        :redirect-uri   redirect-uri
                                        :state          state
                                        :code-challenge (logins/code-challenge verifier)}))
+    (warn-closed-callback! config)
     (await-callback! opts root id state)))
 
 (defn- exchange-and-store! [opts config id code]

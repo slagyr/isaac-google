@@ -87,29 +87,4 @@
       (should-be-nil (sut/redirect-uri {:google {:marigold {:oauth {:client-id "cid"}}}} :marigold))
       (should-be-nil (sut/redirect-uri {} nil))))
 
-  (context "the callback's own door"
-
-    (it "opens itself for the consent redirect, which carries no credentials"
-      (should= {:name :google/oauth-callback :scopes #{:google/oauth-callback}}
-               (sut/callback-verifier {:request-method :get :uri "/google/oauth/callback"})))
-
-    (it "opens nothing else"
-      (should-be-nil (sut/callback-verifier {:request-method :get :uri "/google/pubsub"}))
-      (should-be-nil (sut/callback-verifier {:request-method :post :uri "/google/oauth/callback"})))
-
-    (it "registers itself with the http identity seam"
-      (let [registered (atom [])]
-        (sut/register-callback! one-tenant-config (fn [entry] (swap! registered conj entry)))
-        (should= [sut/callback-verifier] @registered)))
-
-    ;; Registering any verifier turns isaac-http's auth on for the whole
-    ;; server. A host with no Google organization has no login to complete,
-    ;; so it gets no verifier and no surprise.
-    (it "stays out of a host that serves no Google organization"
-      (let [registered (atom [])]
-        (sut/register-callback! {} (fn [entry] (swap! registered conj entry)))
-        (should= [] @registered)))
-
-    (it "is quiet when there is no http module to register with"
-      (should-be-nil (sut/register-callback! one-tenant-config nil))))
   )

@@ -72,6 +72,7 @@
       (should= :get (get-in routes ["/google/oauth/callback" :method]))
       (should= 'isaac.google.http/oauth-callback (get-in routes ["/google/oauth/callback" :handler]))
       (should= door/CALLBACK-SCOPE (get-in routes ["/google/oauth/callback" :scope]))
+      (should= true (get-in routes ["/google/oauth/callback" :public]))
       (should= door/CALLBACK-PATH (get-in routes ["/google/oauth/callback" :path]))))
 
   (it "contributes the registration timer component"

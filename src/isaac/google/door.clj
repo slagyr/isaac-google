@@ -9,12 +9,8 @@
    and push service account, granting a principal named after it. There is no
    unnamed rule, because there is no unnamed organization (isaac-okfj).
 
-   The callback door is the other kind: a consent redirect arrives from the
-   operator's own browser carrying no credentials at all, so it cannot be
-   authenticated — it can only be scoped. A code verifier opens it for GET on
-   that one path and grants one scope the callback route alone requires; the
-   handshake itself is proved by the state nonce and the PKCE verifier the
-   pending login holds, not by the request (isaac-2abl)."
+   The callback is a public route opened through http.public by the operator;
+   its pending login's state nonce and PKCE verifier prove the exchange."
   (:require
     [clojure.string :as str]
     [isaac.google.tenants :as tenants]))
@@ -25,7 +21,6 @@
 
 (def CALLBACK-PATH "/google/oauth/callback")
 (def CALLBACK-SCOPE :google/oauth-callback)
-(def CALLBACK-PRINCIPAL :google/oauth-callback)
 
 (defn principal-name
   "The principal an organization's rule grants, always named after it."
@@ -92,23 +87,3 @@
   (when-let [base (public-base config id)]
     (str base CALLBACK-PATH)))
 
-(def callback-verifier
-  "isaac-http code verifier for the consent redirect. It grants one principal,
-   on one method and path, with one scope — the scope the callback route
-   requires and nothing else in Isaac accepts."
-  (with-meta
-    (fn [request]
-      (when (and (= :get (:request-method request))
-                 (= CALLBACK-PATH (:uri request)))
-        {:name CALLBACK-PRINCIPAL :scopes #{CALLBACK-SCOPE}}))
-    {:name CALLBACK-PRINCIPAL}))
-
-(defn register-callback!
-  "Open the callback door on a host that serves at least one Google
-   organization. A host with none has no login to finish, and registering a
-   verifier would turn isaac-http's auth on for everything it serves."
-  ([config] (register-callback! config (registrar)))
-  ([config register!]
-   (when (and register! (seq (tenants/ids config)))
-     (register! callback-verifier)
-     1)))
